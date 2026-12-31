@@ -1,44 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #070a12;
-  --foreground: #ecf1ff;
-  --panel: rgba(255, 255, 255, 0.04);
-  --panel-border: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+  --bg: #0d0e11;
+  --panel: #15171b;
+  --raised: #1d2025;
+  --line: #282b32;
+  --text: #f1f2f4;
+  --muted: #9a9fa9;
+  --accent: #86efac;
+  --accent-ink: #0b2415;
+  --warn: #f5c46b;
+  --danger: #ff8f8f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-display-sans);
-  --font-mono: var(--font-code-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-display-sans), sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist), system-ui, sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(20, 241, 149, 0.07), transparent 35%),
-    radial-gradient(circle at 80% 10%, rgba(153, 69, 255, 0.06), transparent 30%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px, 32px 32px;
-  mask-image: radial-gradient(circle at center, black 30%, transparent 100%);
+button:not(:disabled),
+summary,
+select {
+  cursor: pointer;
 }
 
-/* Slightly align wallet adapter controls with the launchpad design language. */
-.wallet-adapter-button-trigger {
-  font-family: var(--font-display-sans), sans-serif !important;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Wallet button, restyled to match the primary action. */
+.wallet-adapter-button.wallet-adapter-button-trigger {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+.wallet-adapter-button.wallet-adapter-button-trigger:not([disabled]):hover {
+  background: #a3f4c0;
+}
+
+.wallet-adapter-modal-wrapper,
+.wallet-adapter-dropdown-list {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .wallet-adapter-button.wallet-adapter-button-trigger {
+    padding: 0 12px;
+  }
+
+  .wallet-adapter-button-trigger .wallet-adapter-button-start-icon {
+    display: none;
+  }
 }
